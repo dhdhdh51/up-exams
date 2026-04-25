@@ -1,0 +1,182 @@
+/* ============================================================
+   UP Exams – Admin Panel Stylesheet  v1.0
+   ============================================================ */
+
+:root {
+  --sidebar-w:  240px;
+  --topbar-h:   60px;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────── */
+.admin-body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg, #f8fafc);
+  color: var(--text, #0f172a);
+  display: flex;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────── */
+.admin-sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 1000;
+  transition: transform .25s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.admin-sidebar-header {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.05rem;
+  color: #f1f5f9;
+  text-decoration: none;
+}
+.admin-brand:hover { color: #fff; }
+
+.admin-nav {
+  padding: .75rem .6rem;
+  flex: 1;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .6rem .8rem;
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all .18s;
+  margin-bottom: .15rem;
+}
+.admin-nav-link i { font-size: 1rem; width: 18px; text-align: center; }
+.admin-nav-link:hover { background: rgba(255,255,255,.07); color: #e2e8f0; }
+.admin-nav-link.active {
+  background: linear-gradient(90deg, rgba(124,58,237,.3), rgba(79,70,229,.15));
+  color: #a78bfa;
+  border-left: 3px solid #7c3aed;
+}
+
+.admin-sidebar-footer {
+  padding: .75rem .6rem;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* ─── Main area ──────────────────────────────────────────────── */
+.admin-main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ─── Topbar ─────────────────────────────────────────────────── */
+.admin-topbar {
+  height: var(--topbar-h);
+  background: var(--card-bg, #fff);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  position: sticky; top: 0; z-index: 500;
+}
+.admin-topbar-title { font-weight: 600; font-size: .95rem; color: var(--text, #0f172a); }
+
+/* ─── Content ────────────────────────────────────────────────── */
+.admin-content { flex: 1; }
+
+/* ─── Stat Cards ─────────────────────────────────────────────── */
+.admin-stat-card {
+  border-radius: 12px !important;
+  transition: all .2s;
+}
+.admin-stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.1) !important; }
+.admin-stat-icon {
+  width: 48px; height: 48px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.admin-stat-icon.text-primary { background: rgba(79,70,229,.12); }
+.admin-stat-icon.text-success  { background: rgba(34,197,94,.12); }
+.admin-stat-icon.text-warning  { background: rgba(234,179,8,.12); }
+.admin-stat-icon.text-danger   { background: rgba(239,68,68,.12); }
+.admin-stat-icon.text-accent   { background: rgba(124,58,237,.12); }
+
+/* ─── Tables ─────────────────────────────────────────────────── */
+.table-header th {
+  background: var(--bg-section, #f8fafc);
+  color: var(--text-muted, #64748b);
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+.table td { padding: .75rem 1rem; border-color: var(--border, #e2e8f0); vertical-align: middle; }
+.table-hover tbody tr:hover { background: var(--bg-section, #f8fafc); }
+[data-bs-theme="dark"] .table-hover tbody tr:hover { background: rgba(255,255,255,.04); }
+
+/* ─── Admin Nav Links ────────────────────────────────────────── */
+.profile-nav-link {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .55rem .75rem; border-radius: 8px;
+  color: var(--text-muted, #64748b); font-size: .88rem; font-weight: 500;
+  transition: all .18s; text-decoration: none;
+}
+.profile-nav-link:hover, .profile-nav-link.active {
+  background: rgba(124,58,237,.1); color: #7c3aed;
+}
+
+/* ─── Upload ─────────────────────────────────────────────────── */
+.upload-dropzone {
+  border: 2px dashed var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 2.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  background: var(--card-bg, #fff);
+}
+.upload-dropzone:hover, .upload-dropzone.dragover {
+  border-color: #7c3aed;
+  background: rgba(124,58,237,.04);
+}
+.upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* ─── Mobile sidebar ─────────────────────────────────────────── */
+@media (max-width: 991px) {
+  .admin-sidebar { transform: translateX(-100%); }
+  .admin-sidebar.open { transform: translateX(0); }
+  .admin-main { margin-left: 0; }
+}
+
+/* ─── Responsive tables ──────────────────────────────────────── */
+@media (max-width: 576px) {
+  .admin-content { padding: 1rem !important; }
+}

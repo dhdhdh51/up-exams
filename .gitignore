@@ -1,0 +1,25 @@
+# Environment & sensitive files
+.env
+.env.*
+.installed
+*.log
+
+# Uploaded user content (don't commit)
+uploads/avatars/*
+uploads/csv/*
+uploads/images/*
+!uploads/avatars/.gitkeep
+!uploads/csv/.gitkeep
+!uploads/images/.gitkeep
+
+# Vendor (install via Composer)
+vendor/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp

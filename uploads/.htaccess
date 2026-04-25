@@ -1,0 +1,11 @@
+# Prevent PHP execution in uploads directory
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|phar)$">
+  Order Deny,Allow
+  Deny from All
+</FilesMatch>
+
+# Only allow specific file types
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|csv|pdf)$">
+  Order Allow,Deny
+  Allow from All
+</FilesMatch>

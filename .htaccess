@@ -1,0 +1,104 @@
+# UP Exams – Apache Configuration
+# Compatible with cPanel / shared hosting
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# ─── Charset & encoding ───────────────────────────────────────
+AddDefaultCharset utf-8
+AddCharset utf-8 .php .html .js .css .json
+
+# ─── PHP settings (adjust as needed) ─────────────────────────
+<IfModule mod_php.c>
+  php_value upload_max_filesize 10M
+  php_value post_max_size 12M
+  php_value max_execution_time 60
+  php_value memory_limit 256M
+  php_flag display_errors Off
+  php_value session.gc_maxlifetime 86400
+  php_value session.cookie_httponly 1
+  php_value session.cookie_samesite "Lax"
+</IfModule>
+
+# ─── Clean URLs ───────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Redirect www → non-www (uncomment if needed)
+  # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+  # RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+  # Force HTTPS (uncomment on production)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Block access to sensitive files
+  RewriteRule ^config\.php$         - [F,L]
+  RewriteRule ^schema\.sql$         - [F,L]
+  RewriteRule ^\.env$               - [F,L]
+  RewriteRule ^composer\.(json|lock)$ - [F,L]
+  RewriteRule ^vendor/.*            - [F,L]
+
+  # Allow real files/dirs to pass through
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Front-controller (optional — for clean URL routing)
+  # RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+</IfModule>
+
+# ─── Security Headers ─────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Remove PHP version header
+  Header unset X-Powered-By
+
+  # CSP – tighten on production
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https: blob:; connect-src 'self' https://accounts.google.com; frame-src https://accounts.google.com;"
+</IfModule>
+
+# ─── Cache Static Assets ──────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg    "access plus 1 month"
+  ExpiresByType image/png     "access plus 1 month"
+  ExpiresByType image/webp    "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css      "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType application/json "access plus 0 seconds"
+</IfModule>
+
+# ─── GZIP Compression ─────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json text/xml
+</IfModule>
+
+# ─── Protect uploads directory from PHP execution ─────────────
+<IfModule mod_rewrite.c>
+  RewriteRule ^uploads/.*\.(php|phtml|php3|php4|php5|phps)$ - [F,L]
+</IfModule>
+
+# ─── Block common attack patterns ─────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+  RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+  RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2})
+  RewriteRule ^(.*)$ - [F,L]
+</IfModule>
+
+# ─── Prevent directory listing ────────────────────────────────
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# ─── Custom error pages ───────────────────────────────────────
+ErrorDocument 403 /index.php
+ErrorDocument 404 /index.php
+ErrorDocument 500 /index.php
